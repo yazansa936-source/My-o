@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f4ed">
+  <meta name="description" content="خطوة — مدير مهامك السحابي، مساحة عربية بسيطة للتخطيط والإنجاز.">
+  <title>خطوة — مدير المهام</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <div class="auth-screen" id="auth-screen" hidden>
+    <div class="auth-aside">
+      <a class="brand brand-light" href="#" aria-label="خطوة، الصفحة الرئيسية"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span><span>خُطوة</span></a>
+      <div class="auth-message"><span class="eyebrow">مساحتك تبدأ من هنا</span><h1>خطوة صغيرة،<br>يوم أوضح.</h1><p>رتّب أفكارك ومهامك في مكان واحد، وخلّ كل إنجاز يقربك من هدفك.</p><div class="auth-art" aria-hidden="true"><span class="art-ring ring-one"></span><span class="art-ring ring-two"></span><span class="art-check">✓</span><span class="art-note note-one">أولوياتك أوضح</span><span class="art-note note-two">إنجاز وراء إنجاز</span></div></div>
+      <p class="aside-foot">مساحة هادئة للأشياء المهمة.</p>
+    </div>
+    <main class="auth-main"><div class="auth-card"><span class="mobile-brand brand"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span><span>خُطوة</span></span><span class="eyebrow" id="auth-eyebrow">مساحة عملك</span><h2 id="auth-title">أهلاً بعودتك</h2><p class="auth-subtitle" id="auth-subtitle">سجّل دخولك لتكمل من حيث توقفت.</p>
+      <div class="auth-error" id="auth-error" role="alert" hidden></div>
+      <form id="auth-form" class="auth-form"><label for="auth-email">البريد الإلكتروني</label><input id="auth-email" type="email" placeholder="name@example.com" autocomplete="email" required><label for="auth-password">كلمة المرور</label><input id="auth-password" type="password" placeholder="٦ أحرف على الأقل" autocomplete="current-password" minlength="6" required><button class="button button-primary auth-submit" id="auth-submit" type="submit">تسجيل الدخول <span>←</span></button></form>
+      <p class="auth-switch" id="auth-switch">ليس لديك حساب؟ <button type="button" class="text-button" id="auth-toggle">أنشئ حساباً جديداً</button></p>
+      <div class="auth-demo-note"><span class="demo-dot"></span><span id="auth-mode-note">وضع المعاينة يعمل ببيانات محلية على هذا الجهاز.</span></div>
+    </div><p class="auth-copyright">© خطوة — مدير المهام السحابي</p></main>
+  </div>
+
+  <div class="app-shell" id="app-shell" hidden>
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="خطوة، الصفحة الرئيسية"><span class="brand-mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12.5 4.2 4.2L19 7"/></svg></span><span>خُطوة</span></a>
+      <div class="workspace-label">مساحة العمل <span class="chevron">⌄</span></div>
+      <nav class="side-nav" aria-label="التنقل الرئيسي">
+        <button class="nav-item active" data-view="all"><span class="nav-icon">▤</span><span>كل المهام</span><span class="nav-count" id="nav-all-count">0</span></button>
+        <button class="nav-item" data-view="today"><span class="nav-icon">◷</span><span>أولوية اليوم</span></button>
+        <button class="nav-item" data-view="completed"><span class="nav-icon">✓</span><span>مكتملة</span><span class="nav-count" id="nav-done-count">0</span></button>
+      </nav>
+      <div class="sidebar-bottom"><div class="sync-card"><div class="sync-icon" id="sync-icon">◌</div><div><strong id="sync-title">وضع المعاينة</strong><span id="sync-subtitle">البيانات محفوظة محلياً</span></div><span class="sync-status" id="sync-status"></span></div><button class="profile-row" id="profile-button"><span class="avatar" id="profile-avatar">خ</span><span class="profile-text"><strong id="profile-name">زائر</strong><small id="profile-email">معاينة محلية</small></span><span class="profile-more">···</span></button><button class="logout-button" id="logout-button"><span>↪</span> تسجيل الخروج</button></div>
+    </aside>
+    <main class="main-content">
+      <header class="topbar"><button class="mobile-menu" id="mobile-menu" aria-label="فتح القائمة">☰</button><div class="breadcrumb"><span>مساحة العمل</span><span class="crumb-sep">/</span><strong id="breadcrumb-title">كل المهام</strong></div><div class="top-actions"><span class="date-chip" id="today-label"></span><button class="icon-button" id="help-button" aria-label="معلومات حول التطبيق" title="عن التطبيق">؟</button></div></header>
+      <section class="content-wrap">
+        <div class="welcome-row"><div><div class="eyebrow" id="welcome-date">مساحة هادئة للإنجاز</div><h1 id="greeting">أهلاً بك، <span>يا صانع الإنجاز</span></h1><p class="page-subtitle">كل شيء يبدأ بخطوة واحدة. ما الذي تريد إنجازه اليوم؟</p></div><button class="button button-primary add-top" id="add-task-top"><span class="plus">＋</span> مهمة جديدة</button></div>
+        <div class="stats-row"><article class="stat-card"><span class="stat-label">إجمالي المهام</span><div class="stat-value"><strong id="stat-total">0</strong><span class="stat-icon stat-icon-teal">▤</span></div><span class="stat-foot">في قائمتك الحالية</span></article><article class="stat-card"><span class="stat-label">قيد الإنجاز</span><div class="stat-value"><strong id="stat-pending">0</strong><span class="stat-icon stat-icon-peach">◷</span></div><span class="stat-foot">خطواتك القادمة</span></article><article class="stat-card"><span class="stat-label">أُنجزت</span><div class="stat-value"><strong id="stat-completed">0</strong><span class="stat-icon stat-icon-green">✓</span></div><span class="stat-foot">إنجاز يستحق التقدير</span></article><article class="progress-card"><div class="progress-head"><span>تقدّمك اليوم</span><strong id="progress-percent">٠٪</strong></div><div class="progress-track"><span id="progress-fill"></span></div><span class="progress-foot" id="progress-caption">ابدأ بخطوة صغيرة اليوم</span><div class="progress-spark" aria-hidden="true">✳</div></article></div>
+        <div class="task-section"><div class="section-head"><div><div class="section-title-row"><h2 id="list-title">كل المهام</h2><span class="list-count" id="list-count">0</span></div><p id="list-subtitle">مساحة لأفكارك وخطواتك القادمة</p></div><div class="list-tools"><label class="search-box"><span>⌕</span><input id="search-input" type="search" placeholder="ابحث في مهامك" aria-label="ابحث في المهام"><kbd>/</kbd></label><button class="sort-button" id="sort-button"><span>⇅</span> الأحدث أولاً</button></div></div>
+          <div class="filter-row" role="tablist" aria-label="تصفية المهام"><button class="filter-chip selected" data-filter="all" role="tab" aria-selected="true">الكل <span id="filter-all-count">0</span></button><button class="filter-chip" data-filter="pending" role="tab" aria-selected="false">قيد الإنجاز <span id="filter-pending-count">0</span></button><button class="filter-chip" data-filter="completed" role="tab" aria-selected="false">مكتملة <span id="filter-completed-count">0</span></button></div>
+          <div class="advanced-filters" aria-label="تصفية إضافية"><label class="filter-select-wrap"><span>الأولوية</span><select id="priority-filter" class="filter-select" aria-label="تصفية حسب الأولوية"><option value="all">كل الأولويات</option><option value="high">مهمة</option><option value="normal">عادية</option><option value="low">منخفضة</option></select></label><label class="filter-select-wrap"><span>الاستحقاق</span><select id="due-filter" class="filter-select" aria-label="تصفية حسب تاريخ الاستحقاق"><option value="all">كل التواريخ</option><option value="today">مستحقة اليوم</option><option value="overdue">متأخرة</option><option value="no-date">بلا تاريخ</option></select></label><button class="clear-filters" id="clear-filters" type="button" hidden>مسح التصفية</button></div>
+          <div class="task-list" id="task-list" aria-live="polite"></div>
+          <div class="empty-state" id="empty-state" hidden><div class="empty-illustration"><span>✓</span><i></i><b></b></div><h3 id="empty-title">كل شيء يبدأ بخطوة</h3><p id="empty-copy">أضف أول مهمة إلى قائمتك، واترك الباقي لخطوة تلو الأخرى.</p><button class="button button-primary" id="empty-add"><span class="plus">＋</span> أضف مهمة جديدة</button></div>
+          <button class="quick-add" id="quick-add"><span class="quick-plus">＋</span> أضف مهمة أخرى</button>
+        </div>
+        <footer class="page-footer"><span>صُنعت بهدوء، لتنجز بثقة.</span><span>مدير المهام السحابي <i>·</i> Firebase PaaS</span></footer>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="task-dialog" id="task-dialog"><form id="task-form" method="dialog"><div class="dialog-head"><div><span class="eyebrow">خطوتك القادمة</span><h2 id="dialog-title">مهمة جديدة</h2></div><button class="dialog-close" type="button" id="dialog-close" aria-label="إغلاق">×</button></div><label for="task-title">عنوان المهمة <span class="required-mark">*</span></label><input id="task-title" maxlength="120" placeholder="مثال: مراجعة محاضرة الحوسبة السحابية" required><label for="task-notes">تفاصيل <span class="optional">اختياري</span></label><textarea id="task-notes" rows="3" maxlength="500" placeholder="أضف أي تفاصيل تساعدك على البدء…"></textarea><div class="dialog-row"><div class="priority-field"><label for="task-priority">الأولوية</label><select id="task-priority"><option value="normal">عادية</option><option value="high">مهمة</option><option value="low">منخفضة</option></select></div><div class="due-field"><label for="task-due">تاريخ الاستحقاق <span class="optional">اختياري</span></label><input id="task-due" type="date" aria-describedby="task-date-preview"><small class="due-date-help" id="task-date-preview" aria-live="polite">اختر التاريخ من التقويم؛ سيظهر اليوم والشهر والسنة كاملة.</small></div></div><div class="dialog-error" id="dialog-error" role="alert" hidden></div><div class="dialog-actions"><button type="button" class="button button-quiet" id="dialog-cancel">إلغاء</button><button type="submit" class="button button-primary" id="save-task">حفظ المهمة <span>←</span></button></div></form></dialog>
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="true"></div>
+  <div class="modal-backdrop" id="confirm-modal" hidden><div class="confirm-card" role="alertdialog" aria-modal="true" aria-labelledby="confirm-title"><span class="confirm-icon">!</span><h2 id="confirm-title">حذف هذه المهمة؟</h2><p>لا يمكن التراجع عن حذف المهمة بعد ذلك.</p><div><button class="button button-quiet" id="confirm-cancel">إبقاء المهمة</button><button class="button button-danger" id="confirm-delete">حذف المهمة</button></div></div></div>
+</body>
+</html>
